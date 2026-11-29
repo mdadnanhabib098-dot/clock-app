@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ক্লক সফটওয়্যার</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🕒 ক্লক</h1>
+      <button id="themeBtn" title="থিম পরিবর্তন">🌓</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="clock">ঘড়ি</button>
+      <button class="tab" data-tab="alarm">অ্যালার্ম</button>
+      <button class="tab" data-tab="stopwatch">স্টপওয়াচ</button>
+      <button class="tab" data-tab="timer">টাইমার</button>
+    </nav>
+
+    <!-- ঘড়ি -->
+    <section id="clock" class="panel active">
+      <svg id="analog" viewBox="-110 -110 220 220" aria-label="অ্যানালগ ঘড়ি"></svg>
+      <div id="digital" class="digital">00:00:00</div>
+      <div id="date" class="date"></div>
+      <div class="row">
+        <select id="tzSelect"></select>
+        <button id="fmtBtn">১২/২৪ ঘণ্টা</button>
+      </div>
+    </section>
+
+    <!-- অ্যালার্ম -->
+    <section id="alarm" class="panel">
+      <div class="row">
+        <input type="time" id="alarmTime">
+        <input type="text" id="alarmLabel" placeholder="লেবেল (ঐচ্ছিক)">
+        <button id="addAlarm">যোগ করুন</button>
+      </div>
+      <ul id="alarmList" class="list"></ul>
+    </section>
+
+    <!-- স্টপওয়াচ -->
+    <section id="stopwatch" class="panel">
+      <div id="swDisplay" class="digital">00:00:00.00</div>
+      <div class="row">
+        <button id="swStart">শুরু</button>
+        <button id="swLap">ল্যাপ</button>
+        <button id="swReset">রিসেট</button>
+      </div>
+      <ol id="lapList" class="list"></ol>
+    </section>
+
+    <!-- টাইমার -->
+    <section id="timer" class="panel">
+      <div id="tmDisplay" class="digital">00:05:00</div>
+      <div class="row">
+        <input type="number" id="tmH" min="0" max="99" value="0"> ঘ
+        <input type="number" id="tmM" min="0" max="59" value="5"> মি
+        <input type="number" id="tmS" min="0" max="59" value="0"> সে
+      </div>
+      <div class="row">
+        <button id="tmStart">শুরু</button>
+        <button id="tmReset">রিসেট</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- অ্যালার্ম বাজার সময় দেখানো ডায়ালগ -->
+  <div id="ringBox" class="ring hidden">
+    <div class="ring-card">
+      <h2 id="ringTitle">⏰ অ্যালার্ম!</h2>
+      <button id="ringStop">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
